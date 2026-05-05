@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Son Moné · díaz.co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F0B07;--surface:#1A1410;--surface-2:#231D16;
+  --text:#F5EFE6;--text-2:#9D9489;--text-3:#6B6259;
+  --gold:#C9A961;--gold-dim:#A88845;
+  --line:rgba(201,169,97,.15);--line-s:rgba(201,169,97,.3);
+  --green:#6B9B5E;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+.wrap{max-width:720px;margin:0 auto;padding:80px 28px}
+@media(max-width:680px){.wrap{padding:48px 20px}}
+
+/* HEADER */
+.header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:48px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:36px;height:24px}
+.logo-text{display:flex;flex-direction:column;line-height:1}
+.logo-name{font-size:11px;letter-spacing:2.5px;color:var(--text);font-weight:600;text-transform:uppercase}
+.logo-tag{font-size:7.5px;letter-spacing:1px;color:var(--text-2);font-weight:400;text-transform:uppercase;margin-top:3px}
+.header-right{text-align:right}
+.header-for{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-2);font-weight:500}
+.header-name{font-family:'Fraunces',serif;font-size:22px;color:var(--gold);font-style:italic;font-weight:400;letter-spacing:-.01em;margin-top:2px}
+
+/* TYPOGRAPHY */
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.03em;color:var(--text);margin-bottom:18px}
+h1 em{font-style:italic;color:var(--gold);font-weight:300}
+h2.section{font-family:'Fraunces',serif;font-size:28px;color:var(--text);font-weight:300;letter-spacing:-.02em;margin-bottom:24px}
+h2.section em{font-style:italic;color:var(--gold)}
+.subtitle{font-family:'Fraunces',serif;font-size:17px;line-height:1.6;color:var(--text-2);font-weight:300;font-style:italic;max-width:560px}
+
+/* CARDS */
+.card{padding:36px;background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:24px}
+@media(max-width:680px){.card{padding:24px 20px}}
+.card-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:20px}
+.card-note{font-size:11px;color:var(--text-3);font-style:italic;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* ROWS */
+.row{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.row:last-child{border-bottom:none;padding-bottom:0}
+.row:first-of-type{padding-top:0}
+.row-label{font-size:14px;color:var(--text)}
+.row-label small{display:block;font-size:11.5px;color:var(--text-2);margin-top:2px;font-weight:400}
+.row-value{font-family:'Fraunces',serif;font-size:16px;color:var(--gold);font-weight:400;font-style:italic;text-align:right;white-space:nowrap}
+.row-value small{display:block;font-size:10px;color:var(--text-3);font-style:normal;font-family:'DM Sans',sans-serif;letter-spacing:.5px;margin-top:2px}
+
+/* TOTAL BOX */
+.total-box{padding:40px 36px;background:linear-gradient(135deg,rgba(201,169,97,.12) 0%,rgba(201,169,97,.03) 100%);border:1px solid var(--gold);border-radius:16px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden}
+@media(max-width:680px){.total-box{padding:32px 22px}}
+.total-box::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(201,169,97,.08),transparent 60%)}
+.total-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px;position:relative}
+.total-num{font-family:'Fraunces',serif;font-size:clamp(48px,8vw,72px);color:var(--text);font-weight:300;letter-spacing:-.03em;line-height:1;margin-bottom:6px;position:relative}
+.total-sub{font-family:'Fraunces',serif;font-size:14px;color:var(--text-2);font-style:italic;font-weight:300;position:relative;margin-bottom:20px}
+.total-note{font-size:11px;color:var(--text-3);position:relative;padding-top:16px;border-top:1px dashed var(--line-s);line-height:1.6}
+
+/* MENSUAL BOX */
+.mensual-box{padding:40px 36px;background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:24px;text-align:center}
+@media(max-width:680px){.mensual-box{padding:28px 22px}}
+.mensual-num{font-family:'Fraunces',serif;font-size:clamp(36px,6vw,52px);color:var(--gold);font-weight:300;letter-spacing:-.02em;line-height:1;margin-bottom:6px}
+.mensual-num small{font-size:.4em;color:var(--text-2);font-family:'DM Sans',sans-serif;font-style:normal;letter-spacing:1px;font-weight:500}
+.mensual-sub{font-family:'Fraunces',serif;font-size:14px;color:var(--text-2);font-style:italic;font-weight:300;margin-bottom:16px}
+
+/* APART BOX */
+.apart{padding:36px;background:var(--surface-2);border:1px dashed var(--line-s);border-radius:16px;margin-bottom:24px}
+@media(max-width:680px){.apart{padding:24px 20px}}
+.apart-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text-3);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.apart-tag::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--text-3)}
+.portal{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
+.portal:last-child{border-bottom:none}
+.portal-name{font-family:'Fraunces',serif;font-size:16px;color:var(--text);font-weight:400;font-style:italic}
+.portal-desc{font-size:11px;color:var(--text-2);margin-top:2px}
+.portal-price{font-family:'Fraunces',serif;font-size:18px;color:var(--gold);font-weight:400;text-align:right}
+.portal-price small{display:block;font-size:10px;color:var(--text-3);font-family:'DM Sans',sans-serif;font-style:normal}
+
+/* ADS BOX */
+.ads-option{padding:20px;background:rgba(201,169,97,.06);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.ads-option:last-child{margin-bottom:0}
+.ads-option-name{font-family:'Fraunces',serif;font-size:18px;color:var(--text);font-weight:400;font-style:italic}
+.ads-option-desc{font-size:11.5px;color:var(--text-2);margin-top:3px}
+.ads-option-price{text-align:right}
+.ads-option-num{font-family:'Fraunces',serif;font-size:24px;color:var(--gold);font-weight:400}
+.ads-option-num small{font-size:.5em;color:var(--text-2);font-family:'DM Sans',sans-serif;font-style:normal}
+.ads-option-leads{font-size:10px;color:var(--green);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+/* TIMELINE */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+@media(max-width:680px){.steps{grid-template-columns:1fr;gap:12px}}
+.step{padding:24px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;text-align:center}
+.step-num{font-family:'Fraunces',serif;font-size:28px;color:var(--gold);font-weight:300;font-style:italic;margin-bottom:4px}
+.step-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-2);font-weight:500;margin-bottom:10px}
+.step-desc{font-size:12.5px;color:var(--text-2);line-height:1.5}
+
+/* RESUMEN FINAL */
+.resumen{padding:36px;border:1px solid var(--gold);border-radius:16px;margin-bottom:32px;background:linear-gradient(180deg,rgba(201,169,97,.05) 0%,transparent 100%)}
+.resumen-row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.resumen-row:last-child{border-bottom:none}
+.resumen-label{font-size:14px;color:var(--text)}
+.resumen-label small{color:var(--text-3);font-size:11px}
+.resumen-val{font-family:'Fraunces',serif;font-size:18px;color:var(--gold);font-weight:400;font-style:italic}
+.resumen-val.dim{color:var(--text-3);font-size:14px}
+
+/* CTA */
+.cta-section{text-align:center;padding:48px 0;border-top:1px solid var(--line)}
+.cta-title{font-family:'Fraunces',serif;font-size:clamp(28px,4vw,40px);color:var(--text);font-weight:300;letter-spacing:-.02em;margin-bottom:24px;line-height:1.1}
+.cta-title em{font-style:italic;color:var(--gold)}
+.cta-buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;border-radius:4px;border:none;font-family:inherit;transition:transform .25s,box-shadow .25s}
+.btn-gold{background:var(--gold);color:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--line-s)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.cta-note{font-size:12px;color:var(--text-3);font-style:italic}
+
+/* SEPARATOR */
+.sep{height:1px;background:var(--line);margin:56px 0}
+
+/* FOOTER */
+.foot{text-align:center;padding-top:40px;border-top:1px solid var(--line);margin-top:20px}
+.foot-brand{font-family:'Fraunces',serif;font-size:16px;color:var(--text-2);font-style:italic;font-weight:400;margin-bottom:6px}
+.foot-meta{font-size:10.5px;color:var(--text-3);letter-spacing:1.5px}
+.foot-meta a{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">
+      <svg viewBox="0 0 60 38" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+        <path d="M 10 4 L 4 4 L 4 34 L 10 34" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 50 4 L 56 4 L 56 34 L 50 34" stroke="#D946EF" stroke-width="2" stroke-linecap="round"/>
+        <text x="30" y="24" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="12" fill="#F5EFE6" letter-spacing="-1">SS</text>
+      </svg>
+      <div class="logo-text">
+        <span class="logo-name">DÍAZ.CO</span>
+        <span class="logo-tag">Design · Web · Brand</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-for">Propuesta para</div>
+      <div class="header-name">Cay · Son Moné</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TÍTULO
+       ============================================================ -->
+  <div style="margin-bottom:56px">
+    <div class="eyebrow">Propuesta</div>
+    <h1>Tu finca visible<br>donde <em>buscan los alemanes.</em></h1>
+    <p class="subtitle">Landing page profesional, portales inmobiliarios, tracking y gestión continua. Todo conectado, sin intermediarios.</p>
+  </div>
+
+  <!-- ============================================================
+       FASE 1 · PUESTA EN MARCHA
+       ============================================================ -->
+  <div class="eyebrow" style="margin-bottom:8px">Fase 1</div>
+  <h2 class="section"><em>Puesta en marcha</em> + primer mes de gestión</h2>
+
+  <div class="card">
+    <div class="card-tag">Desglose de trabajo · ~30 horas</div>
+
+    <div class="row">
+      <div class="row-label">
+        Diseño y maquetación de landing page
+        <small>Diseño editorial premium bilingüe DE+EN, responsive, galería de fotos, formulario de contacto, integración WhatsApp y email directo</small>
+      </div>
+      <div class="row-value">~12h</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label">
+        Copy y traducción profesional DE + EN
+        <small>Textos para comprador DACH 45-65. Alemán natural y premium, no traducción literal</small>
+      </div>
+      <div class="row-value">~4h</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label">
+        Edición fotográfica
+        <small>Selección, retoque, recorte y optimización de tus fotos existentes para web y portales</small>
+      </div>
+      <div class="row-value">~3h</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label">
+        Configuración técnica y tracking
+        <small>Dominio, hosting, Google Analytics 4, UTMs por fuente, formulario con notificaciones, SSL</small>
+      </div>
+      <div class="row-value">~4h</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label">
+        Alta en portales inmobiliarios
+        <small>Creación de cuentas, redacción de anuncios optimizados DE+EN, subida de fotos editadas en cada portal</small>
+      </div>
+      <div class="row-value">~5h</div>
+    </div>
+
+    <div class="row">
+      <div class="row-label">
+        Conexión del sistema completo
+        <small>Landing ↔ portales ↔ WhatsApp Business ↔ email. Cada consulta te llega con origen identificado</small>
+      </div>
+      <div class="row-value">~2h</div>
+    </div>
+
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line-s);display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:13px;color:var(--text-2)">Total estimado</div>
+      <div style="font-family:'Fraunces',serif;font-size:22px;color:var(--gold);font-weight:400;font-style:italic">~30 horas</div>
+    </div>
+    <div class="card-note">Tarifa efectiva: €40/h · por debajo del mercado para diseño web + marketing inmobiliario profesional.</div>
+  </div>
+
+  <!-- ENTREGABLES FASE 1 -->
+  <div class="card">
+    <div class="card-tag">Qué recibes</div>
+    <div class="row"><div class="row-label">Landing page bilingüe DE+EN<small>Diseño editorial, galería, formulario, WhatsApp, responsive</small></div><div class="row-value">✓</div></div>
+    <div class="row"><div class="row-label">Anuncios en 4 portales internacionales<small>ImmoScout24, JamesEdition, Scout Mallorca, Immowelt</small></div><div class="row-value">✓</div></div>
+    <div class="row"><div class="row-label">Google Analytics + UTM por fuente<small>Sabrás quién entra, de dónde y qué mira</small></div><div class="row-value">✓</div></div>
+    <div class="row"><div class="row-label">WhatsApp Business conectado<small>Mensajes directos con origen identificado</small></div><div class="row-value">✓</div></div>
+    <div class="row"><div class="row-label">Formulario con notificaciones<small>Cada consulta te llega al email al instante</small></div><div class="row-value">✓</div></div>
+    <div class="row"><div class="row-label">Primer mes de gestión incluido<small>Seguimiento de portales, contactos, reportes y optimización</small></div><div class="row-value">✓</div></div>
+  </div>
+
+  <!-- TOTAL FASE 1 -->
+  <div class="total-box">
+    <div class="total-label">Fase 1 · Puesta en marcha + mes 1 gestión</div>
+    <div class="total-num">€1.200</div>
+    <div class="total-sub">pago único · entrega en 1-2 semanas</div>
+    <div class="total-note">Incluye todo: diseño, desarrollo, copy DE+EN, fotos editadas, portales creados, tracking y primer mes de gestión completo. Sin costes ocultos.</div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- ============================================================
+       FASE 2 · GESTIÓN MENSUAL (desde mes 2)
+       ============================================================ -->
+  <div class="eyebrow" style="margin-bottom:8px">Fase 2</div>
+  <h2 class="section"><em>Gestión mensual</em> · desde el mes 2</h2>
+
+  <div class="card">
+    <div class="card-tag">Qué hago cada mes · ~6-7 horas</div>
+
+    <div class="row">
+      <div class="row-label">Seguimiento de portales<small>Renovar anuncios, subir posiciones, ajustar textos y fotos según rendimiento, detectar qué portal trae más consultas</small></div>
+      <div class="row-value">~2h</div>
+    </div>
+    <div class="row">
+      <div class="row-label">Gestión de contactos y leads<small>Filtrar consultas serias, respuesta inicial en DE/EN/ES, derivarte los leads cualificados con contexto</small></div>
+      <div class="row-value">~2h</div>
+    </div>
+    <div class="row">
+      <div class="row-label">Ajustes en la landing page<small>Cambiar fotos, actualizar textos, mejorar formulario, ajustar detalles visuales según feedback y datos</small></div>
+      <div class="row-value">~1h</div>
+    </div>
+    <div class="row">
+      <div class="row-label">Reporte de analítica<small>Informe mensual: visitas, fuentes, consultas recibidas, qué funciona, qué cambiar</small></div>
+      <div class="row-value">~1h</div>
+    </div>
+    <div class="row">
+      <div class="row-label">Optimización continua<small>Probar nuevos portales, mejorar posicionamiento, adaptar estrategia según temporada y resultados</small></div>
+      <div class="row-value">~1h</div>
+    </div>
+
+    <div class="card-note">Sin permanencia. Si en algún mes no quieres seguir, me avisas y listo. Sin penalización, sin preguntas.</div>
+  </div>
+
+  <div class="mensual-box">
+    <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px">Gestión mensual · desde mes 2</div>
+    <div class="mensual-num">€267<small>/mes</small></div>
+    <div class="mensual-sub">sin permanencia · cancelas cuando quieras</div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- ============================================================
+       TIEMPOS
+       ============================================================ -->
+  <div class="eyebrow">Tiempos</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-label">Semana</div>
+      <div class="step-desc">Landing lista con tus fotos, formulario y tracking</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-label">Semana</div>
+      <div class="step-desc">Portales activos, todo conectado y en marcha</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3+</div>
+      <div class="step-label">Mensual</div>
+      <div class="step-desc">Gestión, seguimiento, optimización y reportes</div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- ============================================================
+       RESUMEN MIS SERVICIOS
+       ============================================================ -->
+  <div class="resumen">
+    <div class="card-tag" style="margin-bottom:16px">Resumen · mis servicios</div>
+    <div class="resumen-row">
+      <div class="resumen-label">Fase 1 · Puesta en marcha + mes 1<small><br>Landing + portales + tracking + gestión mes 1</small></div>
+      <div class="resumen-val">€1.200</div>
+    </div>
+    <div class="resumen-row">
+      <div class="resumen-label">Fase 2 · Gestión mensual (desde mes 2)<small><br>Portales + contactos + landing + reportes + optimización</small></div>
+      <div class="resumen-val">€267/mes</div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- ============================================================
+       APARTE · OPCIONES PREMIUM DE PORTALES
+       ============================================================ -->
+  <div class="eyebrow" style="margin-bottom:8px">Aparte · opcional</div>
+  <h2 class="section">Opciones <em>premium</em> de las plataformas</h2>
+  <p style="font-size:13.5px;color:var(--text-2);margin-bottom:28px;line-height:1.6">Si quieres mayor visibilidad en los portales, cada plataforma ofrece opciones de pago que aumentan la exposición del anuncio. <span style="color:var(--gold)">Esto lo pagas directamente a cada plataforma</span> — es independiente de mis honorarios. Yo creo, optimizo y gestiono los anuncios.</p>
+
+  <div class="apart">
+    <div class="apart-tag">Portales · pago directo a la plataforma</div>
+
+    <div class="portal">
+      <div>
+        <div class="portal-name">ImmoScout24</div>
+        <div class="portal-desc">Nº1 en Alemania · 13M usuarios/mes · donde buscan los DACH</div>
+      </div>
+      <div class="portal-price">~€119<small>Premium · 30 días</small></div>
+    </div>
+
+    <div class="portal">
+      <div>
+        <div class="portal-name">JamesEdition</div>
+        <div class="portal-desc">Marketplace de lujo global · 2M+ visitantes/mes · DACH + UK + Suiza · desde €400K</div>
+      </div>
+      <div class="portal-price">Custom<small>Pricing según propiedad</small></div>
+    </div>
+
+    <div class="portal">
+      <div>
+        <div class="portal-name">Scout Mallorca</div>
+        <div class="portal-desc">Especializado en Mallorca · compradores DACH + UK + Escandinavos</div>
+      </div>
+      <div class="portal-price">Consultar<small>Varía según propiedad</small></div>
+    </div>
+
+    <div class="portal">
+      <div>
+        <div class="portal-name">Immowelt</div>
+        <div class="portal-desc">2º portal en Alemania y Austria · complemento DACH + Suiza</div>
+      </div>
+      <div class="portal-price">~€50-100<small>30 días</small></div>
+    </div>
+
+    <div style="margin-top:14px;font-size:11px;color:var(--text-3);font-style:italic">Puedes empezar con uno solo (recomiendo ImmoScout24) e ir sumando según resultados.</div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- ============================================================
+       APARTE · META ADS
+       ============================================================ -->
+  <div class="eyebrow" style="margin-bottom:8px">Aparte · opcional</div>
+  <h2 class="section">Meta Ads <em>(Facebook + Instagram)</em></h2>
+  <p style="font-size:13.5px;color:var(--text-2);margin-bottom:28px;line-height:1.6">Si quieres acelerar la visibilidad con campañas pagadas dirigidas a compradores DACH + UK en Mallorca, yo configuro y optimizo las campañas. <span style="color:var(--gold)">Tú decides cuándo empezar y cuánto invertir.</span> El presupuesto de Ads va directo a Meta.</p>
+
+  <div class="apart">
+    <div class="apart-tag">Opciones de inversión mensual en Meta Ads</div>
+
+    <div class="ads-option">
+      <div>
+        <div class="ads-option-name">Arranque</div>
+        <div class="ads-option-desc">Cobertura inicial en mercado DACH. Testeo de audiencias y creatividades. Ideal para empezar y ver qué funciona.</div>
+      </div>
+      <div class="ads-option-price">
+        <div class="ads-option-num">€300<small>/mes</small></div>
+        <div class="ads-option-leads">~15-25 leads/mes</div>
+      </div>
+    </div>
+
+    <div class="ads-option">
+      <div>
+        <div class="ads-option-name">Estándar</div>
+        <div class="ads-option-desc">Cobertura activa DACH + UK. Rotación de creatividades, A/B testing quincenal. Buen volumen de consultas.</div>
+      </div>
+      <div class="ads-option-price">
+        <div class="ads-option-num">€600<small>/mes</small></div>
+        <div class="ads-option-leads">~30-50 leads/mes</div>
+      </div>
+    </div>
+
+    <div class="ads-option">
+      <div>
+        <div class="ads-option-name">Agresivo</div>
+        <div class="ads-option-desc">Cobertura amplia DACH + UK + Nordics. A/B testing semanal, retargeting, lookalike audiences de compradores premium.</div>
+      </div>
+      <div class="ads-option-price">
+        <div class="ads-option-num">€1.200<small>/mes</small></div>
+        <div class="ads-option-leads">~80-120 leads/mes</div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;font-size:11px;color:var(--text-3);font-style:italic;line-height:1.6">
+      Leads estimados basados en CPL promedio de €16-30 para inmobiliaria en Meta (fuentes: WordStream 2025, LocaliQ Real Estate). Para lujo DACH el CPL sube a €20-40. Los números son orientativos — dependen de calidad de fotos, temporada y velocidad de respuesta.<br><br>
+      El presupuesto va directo a Meta. Mi gestión de campañas está incluida en los €267/mes de gestión mensual.
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- ============================================================
+       RESUMEN FINAL COMPLETO
+       ============================================================ -->
+  <div class="resumen">
+    <div class="card-tag" style="margin-bottom:16px">Resumen completo</div>
+
+    <div class="resumen-row">
+      <div class="resumen-label" style="font-weight:500">Fase 1 · Todo + mes 1</div>
+      <div class="resumen-val">€1.200</div>
+    </div>
+    <div class="resumen-row">
+      <div class="resumen-label" style="font-weight:500">Gestión mensual (mes 2+)</div>
+      <div class="resumen-val">€267/mes</div>
+    </div>
+
+    <div style="padding:12px 0 6px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-3);font-weight:600">Aparte · pago directo a plataformas</div>
+
+    <div class="resumen-row">
+      <div class="resumen-label"><small>Portales premium (ImmoScout24, JamesEdition, etc.)</small></div>
+      <div class="resumen-val dim">~€150-300/mes</div>
+    </div>
+    <div class="resumen-row">
+      <div class="resumen-label"><small>Meta Ads (si quieres)</small></div>
+      <div class="resumen-val dim">desde €300/mes</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-title">¿Arrancamos <em>esta semana?</em></div>
+    <div class="cta-buttons">
+      <a href="https://wa.me/491775864406?text=Hola%20Seba%2C%20quiero%20arrancar%20con%20Son%20Mon%C3%A9" class="btn btn-gold">WhatsApp · arrancar</a>
+      <a href="mailto:ssdiazco@gmail.com?subject=Son%20Mon%C3%A9%20-%20Arrancar" class="btn btn-outline">Email</a>
+    </div>
+    <div class="cta-note">En 2 semanas tienes todo funcionando.</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="foot">
+    <div class="foot-brand">díaz.co</div>
+    <div class="foot-meta">
+      <a href="mailto:ssdiazco@gmail.com">ssdiazco@gmail.com</a> · <a href="tel:+491775864406">+49 177 586 4406</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
